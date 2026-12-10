@@ -1,7 +1,7 @@
 # ContextDepth: Boosting Metric Depth Estimation via Richer Context
 
 <!--links-->
-[Project page](https://zeyu-xiao.github.io/contextdepth/) · [Installation](#installation) · [Usage](#usage) · [Agent skill](#agent-skill) · [Reproducing Table 1](#reproducing-table-1) · [Your own models](#your-own-models)
+[Paper (arXiv)](https://arxiv.org/abs/2612.15290) · [Project page](https://zeyu-xiao.github.io/contextdepth/) · [Installation](#installation) · [Usage](#usage) · [Agent skill](#agent-skill) · [Reproducing Table 1](#reproducing-table-1) · [Your own models](#your-own-models)
 
 ContextDepth is a training-free way to improve a frozen metric depth model. It first outpaints the surroundings of the input image, runs the depth model on the original image and on each outpainted candidate, and then uses a labelled reference image to select one prediction. The outpainting model and the depth model connect through independent adapters, so either can be replaced.
 
@@ -180,6 +180,18 @@ with ContextDepthPipeline(
 
 With the [agent skill](#agent-skill), you only describe how your model is called; the agent writes the adapter and verifies it. The shared base classes are in [`contextdepth/baseline.py`](contextdepth/baseline.py) and [`contextdepth/generation.py`](contextdepth/generation.py); the [adapter guide](docs/baselines.md) documents the full depth interface. The same adapters can be evaluated on the benchmark: see [Using your own models](docs/reproduction.md#using-your-own-models).
 
+## Citation
+
+```bibtex
+@misc{contextdepth,
+  title         = {ContextDepth: Boosting Metric Depth Estimation via Richer Context},
+  author        = {Xiao, Zeyu and Zhao, Shuting and Xiu, Yuliang},
+  year          = {2026},
+  eprint        = {2612.15290},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.15290}
+}
+```
 ## License
 
 ContextDepth's own code is released under the [MIT License](LICENSE). Upstream model code, weights, and datasets remain subject to their respective licenses. Bundled compatibility patches retain the original projects' terms.
